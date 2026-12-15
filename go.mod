@@ -5,7 +5,7 @@ go 1.26.8
 require (
 	github.com/containerd/containerd/v2 v2.4.3
 	github.com/golang/groupcache v0.0.0-20241129210726-2c02b8208cf8
-	github.com/moby/moby/api v1.56.1
+	github.com/moby/moby/api v1.57.1
 	github.com/moby/moby/client v0.6.2
 	github.com/spf13/viper v1.21.0
 	github.com/stretchr/testify v1.12.1
