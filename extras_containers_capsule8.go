@@ -79,6 +79,9 @@ func taskControlGroups(tgid, pid int) ([]controlGroup, error) {
 	for scanner.Scan() {
 		t := scanner.Text()
 		parts := strings.Split(t, ":")
+		if len(parts) < 3 {
+			continue
+		}
 		var ID int
 		ID, err = strconv.Atoi(parts[0])
 		if err != nil {
@@ -95,7 +98,7 @@ func taskControlGroups(tgid, pid int) ([]controlGroup, error) {
 		cgroups = append(cgroups, c)
 	}
 
-	return cgroups, nil
+	return cgroups, scanner.Err()
 }
 
 // Historical note:
